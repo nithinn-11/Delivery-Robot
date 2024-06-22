@@ -1,0 +1,15 @@
+ref,component,qty,purpose
+1,Arduino UNO (ATmega328P),2,Navigation + passcode-box controllers
+2,L298N dual H-bridge motor driver,1,Drives the two DC motors
+3,Geared DC motor + wheel,2,Differential drive
+4,HC-SR04 ultrasonic sensor,1,Obstacle detection
+5,HC-05 Bluetooth module,1,Receives table command from phone
+6,TM1637 4-digit LED display,1,Shows destination table number
+7,ISD1820 voice/playback module,1,Obstacle alert buzzer
+8,4x3 matrix membrane keypad,1,Passcode entry
+9,16x2 LCD with I2C backpack (PCF8574 @ 0x27),1,Prompts and status
+10,1-channel 5V relay module,1,Switches the solenoid lock
+11,12V solenoid lock,1,Locks the delivery box
+12,Li-ion cells / 9-12V DC adapter,1,Power source
+13,Breadboard + jumper wires,1,Prototyping
+14,Chassis (PVC-pipe base + delivery box),1,Robot body

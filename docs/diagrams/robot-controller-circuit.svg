@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" font-family="'Segoe UI',Arial,sans-serif">
+  <defs>
+    <style>
+      .board{fill:#0b7285;stroke:#08525f;stroke-width:2;}
+      .mod{fill:#ffffff;stroke:#495057;stroke-width:1.5;}
+      .modh{font-size:15px;font-weight:700;fill:#212529;}
+      .subh{font-size:11px;fill:#495057;}
+      .pin{font-size:11px;fill:#212529;}
+      .boardtxt{fill:#ffffff;}
+      .wire{fill:none;stroke-width:2.4;}
+      .wl{font-size:10.5px;fill:#343a40;}
+      .title{font-size:24px;font-weight:700;fill:#212529;}
+      .sub{font-size:13px;fill:#868e96;}
+      .pwr{stroke:#e03131;}.gnd{stroke:#212529;}.sig{stroke:#1971c2;}.pwm{stroke:#f08c00;}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="760" fill="#f8f9fa"/>
+  <text x="40" y="46" class="title">Robot Controller Circuit — Arduino UNO #1 (Navigation)</text>
+  <text x="40" y="70" class="sub">Pin assignments taken directly from firmware/robot_controller/robot_controller.ino</text>
+
+  <!-- Legend -->
+  <g transform="translate(760,44)">
+    <rect x="0" y="0" width="320" height="30" rx="6" fill="#fff" stroke="#dee2e6"/>
+    <line x1="12" y1="15" x2="34" y2="15" class="wire pwr"/><text x="40" y="19" class="wl">5V/PWR</text>
+    <line x1="92" y1="15" x2="114" y2="15" class="wire gnd"/><text x="120" y="19" class="wl">GND</text>
+    <line x1="158" y1="15" x2="180" y2="15" class="wire sig"/><text x="186" y="19" class="wl">Signal</text>
+    <line x1="232" y1="15" x2="254" y2="15" class="wire pwm"/><text x="260" y="19" class="wl">PWM</text>
+  </g>
+
+  <!-- Arduino UNO board -->
+  <rect x="430" y="250" width="260" height="300" rx="10" class="board"/>
+  <text x="560" y="290" text-anchor="middle" class="boardtxt modh" fill="#fff">ARDUINO</text>
+  <text x="560" y="312" text-anchor="middle" class="boardtxt modh" fill="#fff">UNO #1</text>
+  <text x="560" y="332" text-anchor="middle" class="subh" fill="#c5f6fa">ATmega328P</text>
+
+  <!-- Left pin rail (digital) -->
+  <g class="pin" fill="#fff" text-anchor="end">
+    <text x="424" y="360">D12 (BT RX)</text>
+    <text x="424" y="384">D13 (BT TX)</text>
+    <text x="424" y="408">D2  (CLK)</text>
+    <text x="424" y="432">D4  (DIO)</text>
+    <text x="424" y="456">D3  (PLAYBACK)</text>
+    <text x="424" y="480">D0/RX  D1/TX</text>
+  </g>
+  <!-- pin ticks left -->
+  <g stroke="#c5f6fa" stroke-width="2">
+    <line x1="430" y1="356" x2="418" y2="356"/><line x1="430" y1="380" x2="418" y2="380"/>
+    <line x1="430" y1="404" x2="418" y2="404"/><line x1="430" y1="428" x2="418" y2="428"/>
+    <line x1="430" y1="452" x2="418" y2="452"/><line x1="430" y1="476" x2="418" y2="476"/>
+  </g>
+
+  <!-- Right pin rail (motor + analog) -->
+  <g class="pin" fill="#fff">
+    <text x="696" y="360">D5 (ENA)</text>
+    <text x="696" y="384">D6 (ENB)</text>
+    <text x="696" y="408">D7 (IN1)</text>
+    <text x="696" y="432">D8 (IN2)</text>
+    <text x="696" y="456">D9 (IN3)</text>
+    <text x="696" y="480">D11 (IN4)</text>
+    <text x="696" y="512">A5 (TRIG)</text>
+    <text x="696" y="536">A4 (ECHO)</text>
+  </g>
+  <g stroke="#c5f6fa" stroke-width="2">
+    <line x1="690" y1="356" x2="702" y2="356"/><line x1="690" y1="380" x2="702" y2="380"/>
+    <line x1="690" y1="404" x2="702" y2="404"/><line x1="690" y1="428" x2="702" y2="428"/>
+    <line x1="690" y1="452" x2="702" y2="452"/><line x1="690" y1="476" x2="702" y2="476"/>
+    <line x1="690" y1="508" x2="702" y2="508"/><line x1="690" y1="532" x2="702" y2="532"/>
+  </g>
+
+  <!-- ==== Modules on the LEFT ==== -->
+  <!-- HC-05 Bluetooth -->
+  <rect x="60" y="120" width="200" height="90" rx="8" class="mod"/>
+  <text x="76" y="146" class="modh">HC-05 Bluetooth</text>
+  <text x="76" y="166" class="subh">Command link from MIT app</text>
+  <text x="76" y="188" class="pin">RXD  TXD   VCC  GND</text>
+
+  <!-- TM1637 display -->
+  <rect x="60" y="300" width="200" height="80" rx="8" class="mod"/>
+  <text x="76" y="326" class="modh">TM1637 4-digit</text>
+  <text x="76" y="346" class="subh">Table-number display</text>
+  <text x="76" y="368" class="pin">CLK  DIO  VCC  GND</text>
+
+  <!-- ISD1820 -->
+  <rect x="60" y="430" width="200" height="80" rx="8" class="mod"/>
+  <text x="76" y="456" class="modh">ISD1820 Playback</text>
+  <text x="76" y="476" class="subh">Obstacle buzzer / voice</text>
+  <text x="76" y="498" class="pin">P-E   VCC   GND</text>
+
+  <!-- Serial link to box -->
+  <rect x="60" y="560" width="200" height="80" rx="8" class="mod"/>
+  <text x="76" y="586" class="modh">To UNO #2</text>
+  <text x="76" y="606" class="subh">Passcode-box serial link</text>
+  <text x="76" y="628" class="pin">TX&#8594;RX   RX&#8592;TX   GND</text>
+
+  <!-- ==== Modules on the RIGHT ==== -->
+  <!-- L298N -->
+  <rect x="860" y="300" width="210" height="150" rx="8" class="mod"/>
+  <text x="876" y="326" class="modh">L298N Driver</text>
+  <text x="876" y="346" class="subh">Dual H-bridge</text>
+  <text x="876" y="372" class="pin">ENA IN1 IN2 IN3 IN4 ENB</text>
+  <text x="876" y="400" class="pin">OUT1/2 &#8594; Motor A</text>
+  <text x="876" y="420" class="pin">OUT3/4 &#8594; Motor B</text>
+  <text x="876" y="440" class="pin">+12V  GND  +5V</text>
+
+  <!-- Motors -->
+  <circle cx="960" cy="500" r="26" class="mod"/><text x="960" y="505" text-anchor="middle" class="pin">M-A</text>
+  <circle cx="1030" cy="500" r="26" class="mod"/><text x="1030" y="505" text-anchor="middle" class="pin">M-B</text>
+  <text x="925" y="548" class="subh">Geared DC motors + wheels</text>
+
+  <!-- HC-SR04 -->
+  <rect x="860" y="500" width="200" height="80" rx="8" class="mod" transform="translate(0,80)"/>
+  <text x="876" y="606" class="modh">HC-SR04</text>
+  <text x="876" y="626" class="subh">Ultrasonic distance</text>
+  <text x="876" y="648" class="pin">TRIG  ECHO  VCC  GND</text>
+
+  <!-- Battery -->
+  <rect x="430" y="640" width="260" height="70" rx="8" class="mod"/>
+  <text x="446" y="666" class="modh">Power Source</text>
+  <text x="446" y="686" class="subh">Li-ion pack / 9-12V DC adapter &#8594; VIN + L298N +12V</text>
+
+  <!-- ===== WIRES ===== -->
+  <!-- HC-05 to D12/D13 -->
+  <path class="wire sig" d="M170 210 L170 356 L418 356"/>
+  <path class="wire sig" d="M190 210 L190 380 L418 380"/>
+  <text x="300" y="350" class="wl">TXD&#8594;D12(RX)</text>
+  <text x="300" y="374" class="wl">RXD&#8592;D13(TX)</text>
+
+  <!-- TM1637 -->
+  <path class="wire sig" d="M120 380 L120 404 L418 404"/>
+  <path class="wire sig" d="M150 380 L150 428 L418 428"/>
+  <text x="300" y="398" class="wl">CLK&#8594;D2</text>
+  <text x="300" y="422" class="wl">DIO&#8594;D4</text>
+
+  <!-- ISD1820 -->
+  <path class="wire pwm" d="M120 510 L120 452 L418 452"/>
+  <text x="300" y="446" class="wl">P-E&#8594;D3</text>
+
+  <!-- Serial link -->
+  <path class="wire sig" d="M180 560 L180 476 L418 476"/>
+  <text x="300" y="470" class="wl">D0/D1 cross-link</text>
+
+  <!-- Right: motor control ENA/IN1..IN4/ENB -->
+  <path class="wire pwm" d="M760 356 L820 356 L820 300"/>
+  <path class="wire sig" d="M772 404 L832 404 L832 300"/>
+  <path class="wire sig" d="M784 428 L844 428 L844 300"/>
+  <path class="wire sig" d="M796 452 L856 452 L856 340 L860 340"/>
+  <path class="wire sig" d="M808 476 L812 476 L812 260 L900 260 L900 300"/>
+  <path class="wire pwm" d="M760 380 L800 380 L800 250 L930 250 L930 300"/>
+  <text x="765" y="350" class="wl">ENA</text><text x="765" y="374" class="wl">ENB</text>
+
+  <!-- L298N to motors -->
+  <path class="wire pwr" d="M930 450 L930 476 L960 476"/>
+  <path class="wire pwr" d="M1000 450 L1000 476 L1030 476"/>
+
+  <!-- HC-SR04 to A5/A4 -->
+  <path class="wire sig" d="M760 508 L840 508 L840 606 L860 606"/>
+  <path class="wire sig" d="M760 532 L828 532 L828 626 L860 626"/>
+  <text x="765" y="502" class="wl">TRIG(A5)</text>
+  <text x="765" y="526" class="wl">ECHO(A4)</text>
+
+  <!-- Battery to board + L298N -->
+  <path class="wire pwr" d="M560 640 L560 550"/>
+  <path class="wire pwr" d="M690 675 L1000 675 L1000 450"/>
+  <text x="700" y="668" class="wl">+12V &#8594; L298N power</text>
+</svg>

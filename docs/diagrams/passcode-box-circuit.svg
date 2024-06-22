@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" font-family="'Segoe UI',Arial,sans-serif">
+  <defs>
+    <style>
+      .board{fill:#5f3dc4;stroke:#3b2496;stroke-width:2;}
+      .mod{fill:#ffffff;stroke:#495057;stroke-width:1.5;}
+      .modh{font-size:15px;font-weight:700;fill:#212529;}
+      .subh{font-size:11px;fill:#495057;}
+      .pin{font-size:11px;fill:#212529;}
+      .wire{fill:none;stroke-width:2.4;}
+      .wl{font-size:10.5px;fill:#343a40;}
+      .title{font-size:24px;font-weight:700;fill:#212529;}
+      .sub{font-size:13px;fill:#868e96;}
+      .pwr{stroke:#e03131;}.gnd{stroke:#212529;}.sig{stroke:#1971c2;}.i2c{stroke:#2f9e44;}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="720" fill="#f8f9fa"/>
+  <text x="40" y="46" class="title">Passcode-Box Circuit — Arduino UNO #2 (Secure Lock)</text>
+  <text x="40" y="70" class="sub">Pin assignments taken directly from firmware/passcode_box/passcode_box.ino</text>
+
+  <!-- Legend -->
+  <g transform="translate(760,44)">
+    <rect x="0" y="0" width="320" height="30" rx="6" fill="#fff" stroke="#dee2e6"/>
+    <line x1="12" y1="15" x2="34" y2="15" class="wire pwr"/><text x="40" y="19" class="wl">5V/PWR</text>
+    <line x1="92" y1="15" x2="114" y2="15" class="wire gnd"/><text x="120" y="19" class="wl">GND</text>
+    <line x1="158" y1="15" x2="180" y2="15" class="wire sig"/><text x="186" y="19" class="wl">Signal</text>
+    <line x1="232" y1="15" x2="254" y2="15" class="wire i2c"/><text x="260" y="19" class="wl">I&#178;C</text>
+  </g>
+
+  <!-- Arduino UNO #2 -->
+  <rect x="440" y="230" width="250" height="300" rx="10" class="board"/>
+  <text x="565" y="272" text-anchor="middle" class="modh" fill="#fff">ARDUINO</text>
+  <text x="565" y="294" text-anchor="middle" class="modh" fill="#fff">UNO #2</text>
+  <text x="565" y="314" text-anchor="middle" class="subh" fill="#d0bfff">ATmega328P</text>
+
+  <!-- Left rail: keypad rows/cols -->
+  <g class="pin" fill="#fff" text-anchor="end">
+    <text x="434" y="352">D10 (Row1)</text>
+    <text x="434" y="374">D11 (Row2)</text>
+    <text x="434" y="396">D12 (Row3)</text>
+    <text x="434" y="418">D13 (Row4)</text>
+    <text x="434" y="446">D7 (Col1)</text>
+    <text x="434" y="468">D8 (Col2)</text>
+    <text x="434" y="490">D9 (Col3)</text>
+  </g>
+  <g stroke="#d0bfff" stroke-width="2">
+    <line x1="440" y1="348" x2="428" y2="348"/><line x1="440" y1="370" x2="428" y2="370"/>
+    <line x1="440" y1="392" x2="428" y2="392"/><line x1="440" y1="414" x2="428" y2="414"/>
+    <line x1="440" y1="442" x2="428" y2="442"/><line x1="440" y1="464" x2="428" y2="464"/>
+    <line x1="440" y1="486" x2="428" y2="486"/>
+  </g>
+
+  <!-- Right rail: relay, i2c, serial -->
+  <g class="pin" fill="#fff">
+    <text x="696" y="352">D5 (Relay IN)</text>
+    <text x="696" y="392">A4 (SDA)</text>
+    <text x="696" y="414">A5 (SCL)</text>
+    <text x="696" y="454">D0/RX  D1/TX</text>
+  </g>
+  <g stroke="#d0bfff" stroke-width="2">
+    <line x1="690" y1="348" x2="702" y2="348"/>
+    <line x1="690" y1="388" x2="702" y2="388"/><line x1="690" y1="410" x2="702" y2="410"/>
+    <line x1="690" y1="450" x2="702" y2="450"/>
+  </g>
+
+  <!-- Keypad -->
+  <rect x="70" y="290" width="210" height="200" rx="8" class="mod"/>
+  <text x="86" y="316" class="modh">4&#215;3 Matrix Keypad</text>
+  <text x="86" y="334" class="subh">Passcode entry</text>
+  <g transform="translate(96,348)" class="pin">
+    <rect x="0" y="0" width="150" height="120" fill="#f1f3f5" stroke="#ced4da"/>
+    <text x="20" y="26">1</text><text x="70" y="26">2</text><text x="120" y="26">3</text>
+    <text x="20" y="56">4</text><text x="70" y="56">5</text><text x="120" y="56">6</text>
+    <text x="20" y="86">7</text><text x="70" y="86">8</text><text x="120" y="86">9</text>
+    <text x="20" y="116">*</text><text x="70" y="116">0</text><text x="118" y="116">#</text>
+  </g>
+
+  <!-- LCD I2C -->
+  <rect x="850" y="250" width="220" height="90" rx="8" class="mod"/>
+  <text x="866" y="276" class="modh">16&#215;2 LCD (I&#178;C)</text>
+  <text x="866" y="296" class="subh">PCF8574 @ 0x27 &#183; prompts</text>
+  <text x="866" y="320" class="pin">SDA  SCL  VCC  GND</text>
+
+  <!-- Relay -->
+  <rect x="850" y="400" width="220" height="80" rx="8" class="mod"/>
+  <text x="866" y="426" class="modh">1-Channel Relay</text>
+  <text x="866" y="446" class="subh">Isolates high-current lock</text>
+  <text x="866" y="468" class="pin">IN   VCC   GND   COM/NO</text>
+
+  <!-- Solenoid -->
+  <rect x="850" y="530" width="220" height="80" rx="8" class="mod"/>
+  <text x="866" y="556" class="modh">Solenoid Lock (12V)</text>
+  <text x="866" y="576" class="subh">Latches the delivery box</text>
+  <text x="866" y="598" class="pin">+12V via relay NO &#183; GND</text>
+
+  <!-- Serial link -->
+  <rect x="440" y="600" width="250" height="70" rx="8" class="mod"/>
+  <text x="456" y="626" class="modh">To UNO #1 (Robot)</text>
+  <text x="456" y="646" class="subh">"01" &#8594; prompt &#183; "doorclosed" &#8594; return</text>
+
+  <!-- Power -->
+  <rect x="70" y="560" width="210" height="80" rx="8" class="mod"/>
+  <text x="86" y="586" class="modh">Power Source</text>
+  <text x="86" y="606" class="subh">5V logic + 12V rail</text>
+  <text x="86" y="626" class="pin">for solenoid via relay</text>
+
+  <!-- ===== WIRES ===== -->
+  <!-- Keypad rows (4) to D10-D13 -->
+  <path class="wire sig" d="M280 360 L360 360 L360 348 L428 348"/>
+  <path class="wire sig" d="M280 380 L350 380 L350 370 L428 370"/>
+  <path class="wire sig" d="M280 400 L340 400 L340 392 L428 392"/>
+  <path class="wire sig" d="M280 420 L330 420 L330 414 L428 414"/>
+  <text x="300" y="354" class="wl">Rows &#8594; D10-D13</text>
+  <!-- Keypad cols (3) to D7-D9 -->
+  <path class="wire sig" d="M280 440 L320 440 L320 442 L428 442"/>
+  <path class="wire sig" d="M280 460 L310 460 L310 464 L428 464"/>
+  <path class="wire sig" d="M280 480 L300 480 L300 486 L428 486"/>
+  <text x="300" y="500" class="wl">Cols &#8594; D7-D9</text>
+
+  <!-- LCD I2C -->
+  <path class="wire i2c" d="M760 388 L800 388 L800 314 L866 314 L866 330"/>
+  <path class="wire i2c" d="M760 410 L788 410 L788 300 L888 300 L888 250"/>
+  <text x="710" y="382" class="wl">SDA&#8594;A4</text>
+  <text x="710" y="426" class="wl">SCL&#8594;A5</text>
+
+  <!-- Relay -->
+  <path class="wire sig" d="M760 348 L820 348 L820 420 L850 420"/>
+  <text x="765" y="342" class="wl">D5 &#8594; Relay IN</text>
+
+  <!-- Relay to solenoid -->
+  <path class="wire pwr" d="M960 480 L960 530"/>
+  <text x="965" y="512" class="wl">NO &#8594; +12V lock</text>
+
+  <!-- 12V power to relay COM -->
+  <path class="wire pwr" d="M280 600 L820 600 L820 470 L850 470"/>
+  <text x="500" y="594" class="wl">+12V rail &#8594; relay COM</text>
+
+  <!-- Serial link -->
+  <path class="wire sig" d="M690 450 L720 450 L720 600 L690 600"/>
+  <text x="600" y="470" class="wl">D0/D1</text>
+
+  <!-- Power to board -->
+  <path class="wire pwr" d="M175 560 L175 480 L175 470 L200 470 L200 380 L440 380"/>
+  <text x="210" y="374" class="wl">5V &#8594; VCC</text>
+</svg>

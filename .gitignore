@@ -1,0 +1,30 @@
+# ==== Secrets — never commit ====
+google-services.json
+local.properties
+*.keystore
+*.jks
+secrets.properties
+
+# ==== Android / Gradle ====
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# ==== IDE ====
+.idea/
+*.iml
+.DS_Store
+
+# ==== Arduino ====
+*.hex
+*.elf
+build-*/
+
+# ==== Project staging (raw inputs — already imported into the tree above) ====
+temp/

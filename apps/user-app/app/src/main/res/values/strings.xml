@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Tasty bites</string>
+    <string name="next">Next</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="default_web_client_id">782430748027-grs2eh6f0nokgf1i26r9hmi7c0ra08gm.apps.googleusercontent.com</string>
+</resources>
